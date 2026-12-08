@@ -1,16 +1,17 @@
-// Vercel Cron ga zove jednom dnevno (vidi vercel.json) da se besplatni
-// Supabase projekt ne pauzira zbog neaktivnosti. Na Pro planu nije potrebno, ali ne smeta.
+// Called once a day by Vercel Cron (see vercel.json) so a Free-plan Supabase
+// project is never paused for inactivity. Harmless on the Pro plan.
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/zajednicko";
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/shared";
 
 export async function GET(req: Request) {
   await connection();
-  const tajna = process.env.CRON_SECRET;
-  if (tajna && req.headers.get("authorization") !== `Bearer ${tajna}`) {
-    return new Response("Zabranjeno", { status: 401 });
+  const secret = process.env.CRON_SECRET;
+  if (secret && req.headers.get("authorization") !== `Bearer ${secret}`) {
+    return new Response("Forbidden", { status: 401 });
   }
-  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
-  const { error } = await sb.from("galerije").select("id").limit(1);
-  return Response.json({ ok: !error, greska: error?.message });
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return Response.json({ ok: false, error: "Supabase is not configured" });
+  const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
+  const { error } = await sb.from("pages").select("id").limit(1);
+  return Response.json({ ok: !error, error: error?.message });
 }

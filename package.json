@@ -7,12 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "uvoz": "node --env-file=.env.local scripts/uvoz.mjs"
+    "import-images": "node --env-file=.env.local scripts/import-images.mjs",
+    "translate-all": "node --env-file=.env.local scripts/translate-all.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "@tiptap/core": "^3.35.1",
     "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
     "@tiptap/pm": "^3.35.1",
     "@tiptap/react": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",

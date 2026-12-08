@@ -1,0 +1,736 @@
+/* Edit mode: big, clear controls for the editor. */
+
+/* ── Top-right bar ───────────────────────────── */
+.edit-bar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.05rem;
+}
+
+.edit-bar.editing {
+  background: rgba(20, 20, 20, 0.95);
+  padding: 8px 8px 8px 18px;
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid #333;
+}
+
+.edit-btn,
+.edit-secondary,
+.edit-danger {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 50px;
+  padding: 0.8rem 1.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.edit-btn {
+  text-decoration: none;
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  font-size: 1.1rem;
+}
+
+.edit-btn:hover {
+  filter: brightness(1.1);
+}
+
+.edit-btn.done {
+  background: var(--green);
+}
+
+.edit-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.edit-secondary {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.edit-secondary:hover {
+  background: #3a3a3a;
+}
+
+.edit-danger {
+  background: transparent;
+  color: #ff8a80;
+  border: 2px solid #ff8a80;
+}
+
+.edit-danger:hover {
+  background: rgba(255, 138, 128, 0.12);
+}
+
+.edit-link {
+  font: inherit;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ddd;
+  border: 0;
+  border-radius: 50px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.edit-status {
+  color: #bbb;
+  font-size: 0.95rem;
+}
+
+.edit-status.error {
+  color: #ff8a80;
+  font-weight: 600;
+}
+
+.edit-loading,
+.edit-hint {
+  opacity: 0.75;
+  font-size: 1.05rem;
+}
+
+.edit-loading {
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.edit-error {
+  color: #ff8a80;
+  font-weight: 600;
+}
+
+/* ── Page editor ─────────────────────────────── */
+.page-editing {
+  padding-top: 6rem;
+}
+
+.edit-title {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  font: inherit;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text);
+  background: transparent;
+  border: 2px dashed #444;
+  border-radius: 12px;
+  padding: 0.3rem 0.8rem;
+  margin: 1.2rem 0 1.5rem;
+}
+
+.edit-title:focus,
+.text-editor-body .ProseMirror:focus {
+  outline: none;
+  border-color: var(--purple);
+  border-style: solid;
+}
+
+/* ── Text editor ─────────────────────────────── */
+.text-editor {
+  max-width: 820px;
+  margin-bottom: 3rem;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: #1a1a1a;
+  border-radius: 14px 14px 0 0;
+  border: 2px solid #444;
+  border-bottom: 0;
+}
+
+.toolbar button {
+  font: inherit;
+  font-size: 1rem;
+  background: #2a2a2a;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #3a3a3a;
+}
+
+.toolbar button.on {
+  background: var(--purple);
+}
+
+.toolbar button.accent {
+  background: #3d2a40;
+}
+
+.text-editor-body .ProseMirror {
+  min-height: 12rem;
+  padding: 1rem 1.2rem;
+  border: 2px dashed #444;
+  border-radius: 0 0 14px 14px;
+}
+
+.text-editor-body .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #777;
+  pointer-events: none;
+}
+
+.text-editor-body.page-body {
+  margin-bottom: 0;
+}
+
+/* ── Images ──────────────────────────────────── */
+.images-editor {
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+
+.images-editor.drag-over {
+  background: rgba(153, 94, 161, 0.2);
+  outline: 3px dashed var(--purple);
+}
+
+.images-heading {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.edit-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.edit-image {
+  margin: 0;
+  background: #151515;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.edit-image textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  background: #222;
+  color: var(--text);
+  border: 0;
+  border-top: 1px solid #333;
+  padding: 0.6rem 0.7rem;
+  resize: vertical;
+}
+
+.edit-image textarea:focus {
+  outline: 2px solid var(--purple);
+}
+
+/* an empty description invites you to write one */
+.edit-image textarea::placeholder {
+  font-style: italic;
+  color: #9a8f86;
+  opacity: 1;
+}
+
+.edit-image-actions,
+.edit-card-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+}
+
+.edit-image-actions button,
+.edit-card-actions button {
+  font: inherit;
+  font-size: 0.95rem;
+  background: #2a2a2a;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+
+.edit-image-actions button:disabled,
+.edit-card-actions button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.edit-image-actions .delete,
+.edit-card-actions .delete {
+  margin-left: auto;
+  color: #ff8a80;
+}
+
+.add-images,
+.new-page {
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(102, 161, 94, 0.12);
+  color: #b9e0b2;
+  border: 3px dashed var(--green);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.add-images:hover,
+.new-page:hover {
+  background: rgba(102, 161, 94, 0.25);
+}
+
+.add-images span,
+.new-page span {
+  font-size: 2.5rem;
+}
+
+.add-images small {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.add-images:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.upload-progress {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.upload-progress p {
+  margin: 0 0 0.6rem;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #333;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.progress-bar div {
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s;
+}
+
+.upload-errors {
+  color: #ff8a80;
+  padding-left: 1.2rem;
+}
+
+.undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #222;
+  border: 1px solid #444;
+  padding: 0.7rem 0.7rem 0.7rem 1.4rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  font-size: 1.05rem;
+}
+
+.undo-toast button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--purple);
+  color: #fff;
+  border: 0;
+  border-radius: 50px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+}
+
+.danger-zone {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #333;
+}
+
+/* ── Home editor ─────────────────────────────── */
+.home-editing .feed {
+  max-width: 820px;
+}
+
+.feed-hint {
+  max-width: 820px;
+  margin: 0 auto 1.5rem;
+}
+
+.feed .new-page {
+  min-height: 120px;
+}
+
+.edit-post-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.edit-post-open img,
+.edit-post-open .card-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.edit-post-open .card-placeholder {
+  display: grid;
+}
+
+.edit-post .edit-card-actions {
+  padding: 0 1.6rem 1.4rem;
+}
+
+.trash ul {
+  list-style: none;
+  padding: 0;
+  max-width: 700px;
+}
+
+.trash li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #2a2a2a;
+  opacity: 0.85;
+}
+
+/* ── Dialogs ─────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 1.8rem;
+  font-size: 1.05rem;
+}
+
+.modal h2 {
+  margin: 0 0 0.5rem;
+}
+
+.modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.modal input {
+  font: inherit;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #444;
+  background: #111;
+  color: var(--text);
+}
+
+.modal input:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.modal-hint {
+  opacity: 0.7;
+  margin: 0 0 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .edit-bar {
+    top: 12px;
+    right: 12px;
+  }
+
+  .edit-bar.editing .edit-status {
+    display: none;
+  }
+
+  .edit-image-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+/* the big "add pictures" button spans the whole row */
+.edit-image-grid .add-images {
+  grid-column: 1 / -1;
+  min-height: 200px;
+  font-size: 1.6rem;
+}
+
+.edit-image-grid .add-images span {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* ── Post: main picture and galleries ────────── */
+.cover-editor,
+.galleries-editor {
+  margin: 2rem 0;
+}
+
+.cover-current img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.cover-add {
+  width: 100%;
+  min-height: 200px;
+}
+
+.galleries-editor .new-page {
+  min-height: 220px;
+  font-size: 1.4rem;
+}
+
+.galleries-editor .new-page span {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.gallery-label {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.gallery-description {
+  display: block;
+  width: 100%;
+  max-width: 70ch;
+  margin: 0 0 2rem;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  background: #1a1716;
+  color: var(--text);
+  border: 1px solid #3a3330;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  resize: vertical;
+}
+
+.gallery-description:focus {
+  outline: 2px solid var(--purple);
+}
+
+.gallery-description::placeholder {
+  font-style: italic;
+  color: #9a8f86;
+  opacity: 1;
+}
+
+/* ── Translations ────────────────────────────── */
+.editor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.translations-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+.translations-btn:hover {
+  color: var(--text);
+  border-color: var(--purple);
+}
+
+.translations-modal {
+  width: min(820px, 100%);
+}
+
+.lang-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 1rem 0 1.4rem;
+  flex-wrap: wrap;
+}
+
+.lang-tabs button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #3a3330;
+  background: #221e1b;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lang-tabs button.on {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+
+.tr-block {
+  margin-bottom: 1.8rem;
+}
+
+.tr-block h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.tr-original {
+  margin: 0.8rem 0 0.35rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.tr-original span {
+  font-weight: 600;
+}
+
+.tr-block input,
+.tr-block textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  background: #221e1b;
+  color: var(--text);
+  border: 1px solid #3a3330;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.6rem;
+  resize: vertical;
+}
+
+.tr-block input:focus,
+.tr-block textarea:focus {
+  outline: 2px solid var(--purple);
+}
+
+.tr-image {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #2d2724;
+}
+
+.tr-image img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.tr-image .tr-original {
+  margin-top: 0;
+}
+
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.lock-badge button {
+  font: inherit;
+  font-size: 0.85rem;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lock-badge button:hover {
+  color: var(--text);
+}

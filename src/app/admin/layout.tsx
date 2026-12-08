@@ -11,7 +11,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="hr">
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

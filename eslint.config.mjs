@@ -5,7 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Slike su već smanjene pri učitavanju; next/image bi trošio Vercelov limit optimizacije.
+  // Images are already resized on upload; next/image would burn the Vercel image-optimization quota.
   { rules: { "@next/next/no-img-element": "off" } },
   // Override default ignores of eslint-config-next.
   globalIgnores([
