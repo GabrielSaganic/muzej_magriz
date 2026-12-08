@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { check, insertWithSlug, revalidate, supabase, uploadPageImage } from "@/lib/admin";
+import { check, deleteImage, insertWithSlug, revalidate, supabase, uploadPageImage } from "@/lib/admin";
 import { imageUrl, type Page, type PageImage, type PageSummary } from "@/lib/shared";
 import { useEdit } from "./EditContext";
 
@@ -26,7 +26,7 @@ export function CoverEditor({ pageId, initialImage }: { pageId: string; initialI
           .select()
           .single<PageImage>(),
       );
-      if (image) await check(supabase().from("images").update({ deleted_at: new Date().toISOString() }).eq("id", image.id));
+      if (image) await deleteImage(image); // the old main picture
       setImage(row);
       scheduleRefresh();
     } catch (e) {
@@ -82,7 +82,6 @@ export function GalleriesEditor({ postId }: { postId: string }) {
         .from("pages_overview")
         .select("id, slug, title_hr, image_count, cover_thumb, position")
         .eq("parent_id", postId)
-        .is("deleted_at", null)
         .order("position")
         .order("created_at"),
     )
@@ -114,12 +113,14 @@ export function GalleriesEditor({ postId }: { postId: string }) {
           </button>
           {galleries.map((g) => (
             <Link key={g.id} href={`/hr/${g.slug}`} className="card">
-              {g.cover_thumb ? <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" /> : <div className="card-placeholder">🖼️</div>}
+              {g.cover_thumb ? (
+                <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" />
+              ) : (
+                <div className="card-placeholder">🖼️</div>
+              )}
               <div className="card-body">
                 <h3>{g.title_hr || "Bez naslova"}</h3>
-                <span className="count">
-                  {g.image_count} slika · kliknite za dodavanje slika
-                </span>
+                <span className="count">{g.image_count} slika · kliknite za dodavanje slika</span>
               </div>
             </Link>
           ))}

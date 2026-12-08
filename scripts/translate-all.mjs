@@ -42,7 +42,6 @@ async function allRows(table) {
     const { data, error } = await sb
       .from(table)
       .select("*")
-      .is("deleted_at", null)
       .eq("translation_locked", false)
       .range(from, from + PAGE_SIZE - 1);
     if (error) throw error;
@@ -85,14 +84,27 @@ for (const [table, field, html] of FIELDS) {
     totalTexts += todo.length;
     console.log(`${table}.${field} → ${lang}: ${todo.length} (${chars} characters)`);
     if (dryRun) {
-      for (const r of todo.slice(0, 5)) console.log(`   · ${r[`${field}_hr`].replace(/<[^>]+>/g, " ").trim().slice(0, 70)}`);
+      for (const r of todo.slice(0, 5))
+        console.log(
+          `   · ${r[`${field}_hr`]
+            .replace(/<[^>]+>/g, " ")
+            .trim()
+            .slice(0, 70)}`,
+        );
       continue;
     }
     for (let i = 0; i < todo.length; i += BATCH) {
       const batch = todo.slice(i, i + BATCH);
-      const translated = await deepl(batch.map((r) => r[`${field}_hr`]), lang, html);
+      const translated = await deepl(
+        batch.map((r) => r[`${field}_hr`]),
+        lang,
+        html,
+      );
       for (const [k, row] of batch.entries()) {
-        const { error } = await sb.from(table).update({ [`${field}_${lang}`]: translated[k] }).eq("id", row.id);
+        const { error } = await sb
+          .from(table)
+          .update({ [`${field}_${lang}`]: translated[k] })
+          .eq("id", row.id);
         if (error) throw error;
         row[`${field}_${lang}`] = translated[k];
       }
@@ -100,5 +112,7 @@ for (const [table, field, html] of FIELDS) {
   }
 }
 
-console.log(`\n${dryRun ? "Would translate" : "Translated"} ${totalTexts} texts, ${totalChars} characters (DeepL Free: 500,000 per month).`);
+console.log(
+  `\n${dryRun ? "Would translate" : "Translated"} ${totalTexts} texts, ${totalChars} characters (DeepL Free: 500,000 per month).`,
+);
 if (!dryRun && totalTexts) console.log("Restart `npm run dev` (or click 💾 Spremi on the site) to see the translations.");

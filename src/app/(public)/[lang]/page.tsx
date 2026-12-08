@@ -25,17 +25,7 @@ function excerpt(html: string): string {
 }
 
 /** One post on the home page, laid out like a room in an exhibition: number, picture, story. */
-function Exhibit({
-  page,
-  number,
-  galleries,
-  lang,
-}: {
-  page: PageSummary;
-  number: number;
-  galleries: PageSummary[];
-  lang: Lang;
-}) {
+function Exhibit({ page, number, galleries, lang }: { page: PageSummary; number: number; galleries: PageSummary[]; lang: Lang }) {
   const t = STRINGS[lang];
   const href = `/${lang}/${page.slug}`;
   const title = localized(page, "title", lang);
@@ -59,7 +49,11 @@ function Exhibit({
             {galleries.map((g) => (
               <li key={g.id}>
                 <Link href={`/${lang}/${g.slug}`} title={localized(g, "title", lang)}>
-                  {g.cover_thumb ? <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" /> : <span className="no-thumb">🖼️</span>}
+                  {g.cover_thumb ? (
+                    <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" />
+                  ) : (
+                    <span className="no-thumb">🖼️</span>
+                  )}
                   <span>{localized(g, "title", lang)}</span>
                 </Link>
               </li>
@@ -91,10 +85,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <span className="eyebrow">Martinšćica · Cres</span>
           <h1>{t.heroTitle}</h1>
           <p>{t.heroDescription}</p>
-        <a href="#main" className="see-more">
-          {t.seeMore}
-          <span className="arrow-down" />
-        </a>
+          <a href="#main" className="see-more">
+            {t.seeMore}
+            <span className="arrow-down" />
+          </a>
         </div>
       </section>
 

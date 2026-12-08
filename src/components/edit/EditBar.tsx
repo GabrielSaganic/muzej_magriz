@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useEdit } from "./EditContext";
 
 const PageEditor = dynamic(() => import("./PageEditor"), { ssr: false, loading: () => <EditorLoading /> });
 const HomeEditor = dynamic(() => import("./HomeEditor"), { ssr: false, loading: () => <EditorLoading /> });
+const LoginDialog = dynamic(() => import("./LoginDialog"), { ssr: false });
 
 function EditorLoading() {
   return <p className="edit-loading">Učitavanje…</p>;
@@ -18,26 +19,13 @@ const SAVE_LABELS = {
   error: "⚠ Nije spremljeno. Provjerite internet.",
 } as const;
 
-/** "Uredi" / "Gotovo" button in the top-right corner; only admins see it. */
+/** "Spremi" / "Odjava" bar in the top-right corner while an admin is signed in. */
 export function EditBar() {
-  const { isAdmin, editing, finishing, justSaved, saveState, startEditing, save, signOut } = useEdit();
-  if (!isAdmin) return null;
-
-  if (!editing) {
-    return (
-      <div className="edit-bar">
-        <button className="edit-btn" onClick={startEditing}>
-          ✏️ Uredi
-        </button>
-        <button className="edit-link" onClick={signOut}>
-          Odjava
-        </button>
-      </div>
-    );
-  }
+  const { editing, finishing, justSaved, saveState, save, signOut } = useEdit();
+  if (!editing) return null;
 
   return (
-    <div className="edit-bar editing">
+    <div className="edit-bar">
       <span className={`edit-status ${saveState}`}>{SAVE_LABELS[saveState]}</span>
       <button className="edit-btn done" onClick={save} disabled={finishing}>
         {finishing ? "Spremam…" : justSaved ? "✓ Spremljeno" : "💾 Spremi"}
@@ -46,6 +34,29 @@ export function EditBar() {
         Odjava
       </button>
     </div>
+  );
+}
+
+/** "🔑 Admin" in the corner of the menu: opens the sign-in window over the current page. */
+export function LoginButton() {
+  const { editing, signedIn } = useEdit();
+  const [open, setOpen] = useState(false);
+  if (editing) return null;
+  return (
+    <>
+      <button type="button" className="admin-link" onClick={() => setOpen(true)}>
+        🔑 Admin
+      </button>
+      {open && (
+        <LoginDialog
+          onClose={() => setOpen(false)}
+          onSignedIn={() => {
+            setOpen(false);
+            signedIn();
+          }}
+        />
+      )}
+    </>
   );
 }
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { check, insertWithSlug, moveItem, revalidate, supabase } from "@/lib/admin";
+import { check, deletePage, insertWithSlug, moveItem, revalidate, supabase } from "@/lib/admin";
 import { imageUrl, type Page, type PageSummary } from "@/lib/shared";
 import { useEdit } from "./EditContext";
 
@@ -13,48 +13,28 @@ type Row = Pick<
 >;
 const COLUMNS = "id, slug, title_hr, parent_id, position, image_count, cover_thumb, cover_large";
 
-async function fetchPages() {
-  const [active, deleted] = await Promise.all([
-    check(
-      supabase()
-        .from("pages_overview")
-        .select(COLUMNS)
-        .is("deleted_at", null)
-        .is("parent_id", null) // galleries are edited inside their post
-        .order("position")
-        .order("created_at"),
-    ),
-    check(
-      supabase()
-        .from("pages_overview")
-        .select(COLUMNS)
-        .not("deleted_at", "is", null)
-        .order("deleted_at", { ascending: false }),
-    ),
-  ]);
-  return { active: (active ?? []) as Row[], deleted: (deleted ?? []) as Row[] };
+async function fetchPages(): Promise<Row[]> {
+  const rows = await check(
+    supabase()
+      .from("pages_overview")
+      .select(COLUMNS)
+      .is("parent_id", null) // galleries are edited inside their post
+      .order("position")
+      .order("created_at"),
+  );
+  return (rows ?? []) as Row[];
 }
 
-/** Home page in edit mode: all pages (also hidden ones), add, reorder, delete, restore. */
+/** Home page in edit mode: all posts, add, reorder, delete. */
 export default function HomeEditor() {
   const { scheduleRefresh, markDirty } = useEdit();
   const router = useRouter();
   const [pages, setPages] = useState<Row[] | null>(null);
-  const [trash, setTrash] = useState<Row[]>([]);
   const [creating, setCreating] = useState(false);
-
-  async function load() {
-    const { active, deleted } = await fetchPages();
-    setPages(active);
-    setTrash(deleted);
-  }
 
   useEffect(() => {
     fetchPages()
-      .then(({ active, deleted }) => {
-        setPages(active);
-        setTrash(deleted);
-      })
+      .then(setPages)
       .catch((e) => {
         console.error(e);
         setPages([]);
@@ -73,21 +53,10 @@ export default function HomeEditor() {
   }
 
   async function remove(page: Row) {
-    if (!confirm(`Obrisati stranicu „${page.title_hr || "bez naslova"}”?\n\nMožete je vratiti ispod, u „Obrisane stranice”.`)) return;
+    if (!confirm(`Obrisati stranicu „${page.title_hr || "bez naslova"}”?\n\nOvo se ne može poništiti.`)) return;
     try {
-      await check(supabase().from("pages").update({ deleted_at: new Date().toISOString() }).eq("id", page.id));
-      await load();
-      scheduleRefresh();
-    } catch (e) {
-      console.error(e);
-      alert("Nije uspjelo. Provjerite internet i pokušajte ponovno.");
-    }
-  }
-
-  async function restore(page: Row) {
-    try {
-      await check(supabase().from("pages").update({ deleted_at: null }).eq("id", page.id));
-      await load();
+      await deletePage(page.id);
+      setPages(await fetchPages());
       scheduleRefresh();
     } catch (e) {
       console.error(e);
@@ -105,7 +74,9 @@ export default function HomeEditor() {
 
   return (
     <main id="main" className="main home-editing">
-      <p className="edit-hint feed-hint">Kliknite objavu da je otvorite i uredite. Gumbima „Gore” i „Dolje” mijenjate redoslijed.</p>
+      <p className="edit-hint feed-hint">
+        Kliknite objavu da je otvorite i uredite. Gumbima „Gore” i „Dolje” mijenjate redoslijed.
+      </p>
 
       {pages === null ? (
         <p className="edit-loading">Učitavanje…</p>
@@ -125,9 +96,7 @@ export default function HomeEditor() {
                 )}
                 <div className="feed-body">
                   <h2>{p.title_hr || "Bez naslova"}</h2>
-                  <span className="count">
-                    kliknite za uređivanje
-                  </span>
+                  <span className="count">kliknite za uređivanje</span>
                 </div>
               </Link>
               <div className="edit-card-actions">
@@ -144,25 +113,6 @@ export default function HomeEditor() {
             </article>
           ))}
         </div>
-      )}
-
-      {trash.length > 0 && (
-        <section className="trash">
-          <h2 className="section-title">Obrisane stranice</h2>
-          <ul>
-            {trash.map((p) => (
-              <li key={p.id}>
-                <span>
-                  {p.parent_id ? "🖼️ Galerija: " : "📄 "}
-                  {p.title_hr || "Bez naslova"}
-                </span>
-                <button className="edit-secondary" onClick={() => restore(p)}>
-                  ↩ Vrati
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
       {creating && <NewPageDialog onCreate={create} onClose={() => setCreating(false)} />}

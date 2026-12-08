@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { check, moveItem, supabase, uploadPageImage } from "@/lib/admin";
+import { check, deleteImageFiles, deleteImageRow, moveItem, supabase, uploadPageImage } from "@/lib/admin";
 import { imageUrl, type PageImage } from "@/lib/shared";
 import { useAutosave, useEdit } from "./EditContext";
 
@@ -24,6 +24,8 @@ export function ImagesEditor({
   const [images, setImages] = useState(initialImages);
   const [upload, setUpload] = useState<Upload | null>(null);
   const [deleted, setDeleted] = useState<PageImage | null>(null);
+  // The row of a deleted picture is gone at once; its files are kept until "Vrati" can no longer be clicked.
+  const awaitingPurge = useRef<PageImage | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const uploading = upload !== null && upload.done + upload.failed.length < upload.total;
@@ -35,12 +37,24 @@ export function ImagesEditor({
     return () => window.removeEventListener("beforeunload", warn);
   }, [uploading]);
 
-  // the "image deleted / undo" message disappears after a while
+  function purgeFiles() {
+    const image = awaitingPurge.current;
+    awaitingPurge.current = null;
+    if (image) void deleteImageFiles([image]);
+  }
+
+  // the "image deleted / undo" message disappears after a while; then the files go too
   useEffect(() => {
     if (!deleted) return;
-    const t = setTimeout(() => setDeleted(null), UNDO_SECONDS * 1000);
+    const t = setTimeout(() => {
+      purgeFiles();
+      setDeleted(null);
+    }, UNDO_SECONDS * 1000);
     return () => clearTimeout(t);
   }, [deleted]);
+
+  // leaving the page: "Vrati" is no longer possible
+  useEffect(() => purgeFiles, []);
 
   async function addImages(files: File[]) {
     files = files.filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
@@ -84,8 +98,10 @@ export function ImagesEditor({
   }
 
   async function remove(image: PageImage) {
+    purgeFiles(); // only the last deleted picture can be brought back
     try {
-      await check(supabase().from("images").update({ deleted_at: new Date().toISOString() }).eq("id", image.id));
+      await deleteImageRow(image.id);
+      awaitingPurge.current = image;
       setImages((list) => list.filter((x) => x.id !== image.id));
       setDeleted(image);
       scheduleRefresh();
@@ -99,12 +115,17 @@ export function ImagesEditor({
     if (!deleted) return;
     const image = deleted;
     setDeleted(null);
+    if (awaitingPurge.current?.id !== image.id) return; // its files are already gone
+    awaitingPurge.current = null;
     try {
-      await check(supabase().from("images").update({ deleted_at: null }).eq("id", image.id));
+      await check(supabase().from("images").insert(image)); // the same row again, with its description and place
       setImages((list) => [...list, image].sort((a, b) => a.position - b.position));
       scheduleRefresh();
     } catch (e) {
       console.error(e);
+      // show "Vrati" again so it can be retried
+      awaitingPurge.current = image;
+      setDeleted(image);
       alert("Nije uspjelo. Provjerite internet i pokušajte ponovno.");
     }
   }
@@ -125,7 +146,9 @@ export function ImagesEditor({
         void addImages(Array.from(e.dataTransfer.files));
       }}
     >
-      <h2 className="images-heading">{heading} ({images.length})</h2>
+      <h2 className="images-heading">
+        {heading} ({images.length})
+      </h2>
 
       {upload && (
         <div className={`upload-progress ${uploading ? "" : "finished"}`}>
@@ -181,7 +204,6 @@ export function ImagesEditor({
             onRemove={() => remove(img)}
           />
         ))}
-
       </div>
 
       {deleted && (

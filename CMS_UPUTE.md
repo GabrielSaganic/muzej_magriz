@@ -1,71 +1,104 @@
-# Upute za korištenje CMS-a — Muzej Magriž (Pojednostavljeno)
+# Upute za uređivanje stranice Muzeja Magriž
 
-Ovaj sustav je napravljen da bude što jednostavniji. CMS izgleda gotovo isto kao i vaša web stranica, ali s dodatnim gumbima za uređivanje.
-
-## Kako se prijaviti
-
-1. Otvorite: **https://tvoja-stranica.hr/admin/**
-2. Unesite **email** i **lozinku**
-3. Klikni **Prijava**
-
-Nakon prijave, vidjet ćete svoju stranicu s dodatnim kontrolama.
+Stranicu uređujete izravno na njoj samoj: nakon prijave tekstovi i slike postaju promjenjivi.
+Sve pišete samo na hrvatskom; engleski, talijanski i njemački prijevod napravi se sam.
 
 ---
 
-## Navigacija i galerije
+## Prijava
 
-Na lijevoj strani u izborniku:
-- **Početna (Glavna)** — uređivanje glavne stranice
-- **Galerija: [ime]** — uređivanje ostalih galerija (npr. "stare_slike")
+1. Otvorite stranicu muzeja.
+2. U donjem kutu lijevog izbornika kliknite **🔑 Admin**.
+3. Upišite **email** i **lozinku** i kliknite **Prijavi se**.
 
----
+Odmah zatim uređujete stranicu na kojoj ste bili. Gore desno pojavi se traka s gumbima
+**💾 Spremi** i **Odjava**.
 
-## Kako dodati novu sliku ili video
-
-1. Odaberite galeriju u koju želite dodati (obično "Početna")
-2. Kliknite na **veliki zeleni gumb s plusom (+)** u donjem desnom kutu ekrana (ili na prvu karticu s plusom).
-3. U prozorčiću koji se otvori:
-    * **1. Odaberi sliku**: Kliknite i izaberite sliku s računala.
-    * **2. Naslovi na svim jezicima**: Ovdje ćete odmah vidjeti 4 polja (HR, EN, IT, DE). Upišite naslov slike na svim jezicima.
-    * **3. Detaljni opisi**: Ako želite napisati dužu priču, kliknite na tabove (npr. "EN Opis") i pišite tamo.
-4. Kliknite **Spremi promjene**
+Kad zatvorite karticu preglednika, odjavljeni ste. Sljedeći put se ponovno prijavite.
 
 ---
 
-## Kako promijeniti redoslijed (gore-dolje)
+## Početna stranica: popis objava
 
-Na svakoj slici u gornjem lijevom kutu imate strelice:
-- Kliknite **↑** da pomaknete sliku prema gore
-- Kliknite **↓** da pomaknete sliku prema dolje
+Na početnoj stranici vidite sve objave, jednu ispod druge.
 
-Sve se automatski sprema na stranici.
-
----
-
-## Kako urediti postojeću sliku ili video
-
-1. Kliknite na samu sliku ili na ikonu olovke **✏️** u gornjem desnom kutu slike
-2. Promijenite opise ili zamijenite sliku novom
-3. Kliknite **Spremi promjene**
+- **Otvoriti objavu:** kliknite na nju.
+- **Nova objava:** kliknite **➕ Nova objava** na vrhu, upišite kako se zove i kliknite
+  **Napravi objavu →**. Nova objava se otvori i odmah je uređujete. Nova objava dolazi prva.
+- **Redoslijed:** gumbima **▲ Gore** i **▼ Dolje** pomičete objavu.
+- **Brisanje:** **🗑️ Obriši** ispod objave.
 
 ---
 
-## Kako obrisati sliku ili video
+## Objava
 
-1. Kliknite na ikonu kante za smeće **🗑️** u gornjem desnom kutu slike
-2. Potvrdite brisanje klikom na "Da, obriši"
+Objava ima naslov, glavnu sliku, tekst i, po želji, galerije.
+
+- **Naslov:** kliknite na naslov na vrhu i pišite.
+- **Glavna slika:** **Dodaj glavnu sliku** ili **🔄 Zamijeni glavnu sliku**, pa odaberite sliku
+  s računala. Ta se slika vidi na početnoj stranici i na vrhu objave.
+- **Tekst:** kliknite u tekst i pišite. Gumbi iznad teksta:
+  - **B Podebljano** i **I Koso**: prvo označite riječi mišem, onda kliknite gumb
+  - **Podnaslov**: pretvara red u manji naslov
+  - **• Popis**: pretvara redove u popis s točkicama
+  - **↶ Poništi**: vraća zadnju promjenu
+- **🗑️ Obriši ovu objavu** je na samom dnu.
+
+**← Početna** gore lijevo vraća vas na popis objava.
 
 ---
 
-## Pisanje dugih opisa (Oblikovanje teksta)
+## Galerija (slike unutar objave)
 
-Koristite gumbe iznad polja za pisanje kako biste uljepšali tekst:
-- **B** — Podebljava označeni tekst (**ovako**)
-- **I** — Ukosi označeni tekst (*ovako*)
-- **Naslov** — Pretvara tekst u naslov sekcije
-- **Novi red** — Ubacuje prijelaz u novi red
+Ispod teksta objave je dio **Galerije**.
+
+- **Nova galerija:** kliknite **➕ Dodaj galeriju**, upišite naziv i kliknite
+  **Napravi galeriju →**. Galerija se otvori i u nju dodajete slike.
+- **Otvoriti galeriju:** kliknite na nju.
+
+U galeriji:
+
+- **Dodati slike:** kliknite veliki gumb **➕ Dodaj slike** i odaberite slike s računala.
+  Može više slika odjednom. Dok se šalju, ne zatvarajte prozor.
+- **Opis slike:** kliknite u polje ispod slike („Dodaj opis…”) i pišite.
+- **Redoslijed:** strelicama **◀** i **▶** pomičete sliku.
+- **Brisanje slike:** **🗑️ Obriši** ispod slike. Ako ste pogriješili, odmah kliknite
+  **↩ Vrati**. To se može samo 10 sekundi.
+- **🗑️ Obriši ovu galeriju** je na samom dnu.
+
+---
+
+## Spremanje
+
+Sve što napišete sprema se samo, nekoliko sekundi nakon što prestanete pisati.
+U traci gore desno piše **✓ Sve je spremljeno** ili **Spremam…**.
+
+Kad završite s promjenama, kliknite **💾 Spremi**. Tada se napravi prijevod na ostale
+jezike i posjetitelji vide promjene. Nakon toga i dalje možete uređivati.
+
+Ako u traci piše **⚠ Nije spremljeno**, provjerite internet. Spremanje se samo ponovi.
+
+---
+
+## Brisanje
+
+Obrisana objava, galerija ili slika **ne može se vratiti** (osim slike, 10 sekundi, gumbom
+**↩ Vrati**). Zato stranica prije brisanja uvijek pita jeste li sigurni.
+
+---
+
+## Prijevodi
+
+Prijevode radi program sam. Ako je nešto krivo prevedeno:
+
+1. U objavi ili galeriji kliknite **🌐 Prijevodi** gore desno.
+2. Odaberite jezik, ispravite tekst i kliknite **Spremi prijevode**.
+
+Ispravljeni prijevod ostaje onakav kako ste ga napisali, i kad kasnije promijenite hrvatski
+tekst. Gumb **Vrati automatski prijevod** ponovno ga prepušta programu.
 
 ---
 
 ## Odjava
-Kad završite, kliknite **Odjavi se** na dnu lijevog izbornika.
+
+Kliknite **Odjava** u traci gore desno, ili samo zatvorite karticu preglednika.

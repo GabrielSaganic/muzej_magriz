@@ -78,7 +78,11 @@ async function PageContent({ params }: Pick<PageProps<"/[lang]/[slug]">, "params
             <div className="card-grid">
               {visibleGalleries.map((g) => (
                 <Link key={g.id} href={`/${lang}/${g.slug}`} className="card">
-                  {g.cover_thumb ? <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" /> : <div className="card-placeholder">🖼️</div>}
+                  {g.cover_thumb ? (
+                    <img src={imageUrl(g.cover_thumb)} alt="" loading="lazy" />
+                  ) : (
+                    <div className="card-placeholder">🖼️</div>
+                  )}
                   <div className="card-body">
                     <h3>{localized(g, "title", lang)}</h3>
                     <span className="count">

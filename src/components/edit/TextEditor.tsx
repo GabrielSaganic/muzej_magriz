@@ -5,13 +5,7 @@ import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 
 /** The page text, edited in place with a few big, labelled buttons. */
-export function TextEditor({
-  initialHtml,
-  onChange,
-}: {
-  initialHtml: string;
-  onChange: (html: string) => void;
-}) {
+export function TextEditor({ initialHtml, onChange }: { initialHtml: string; onChange: (html: string) => void }) {
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -45,11 +39,7 @@ export function TextEditor({
         <button type="button" className={active?.bold ? "on" : ""} onClick={() => editor.chain().focus().toggleBold().run()}>
           <b>B</b> Podebljano
         </button>
-        <button
-          type="button"
-          className={active?.italic ? "on" : ""}
-          onClick={() => editor.chain().focus().toggleItalic().run()}
-        >
+        <button type="button" className={active?.italic ? "on" : ""} onClick={() => editor.chain().focus().toggleItalic().run()}>
           <i>I</i> Koso
         </button>
         <button
@@ -71,7 +61,6 @@ export function TextEditor({
         </button>
       </div>
       <EditorContent editor={editor} className="text-editor-body page-body" />
-
     </div>
   );
 }

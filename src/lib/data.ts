@@ -11,7 +11,7 @@ function client() {
   return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
 }
 
-/** Published pages in display order (RLS hides unpublished and deleted ones). */
+/** All pages in display order. */
 export async function getPages(): Promise<PageSummary[]> {
   "use cache";
   cacheLife("hours");

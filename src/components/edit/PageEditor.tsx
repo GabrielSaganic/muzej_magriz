@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { check, revalidate, supabase } from "@/lib/admin";
+import { check, deletePage, revalidate, supabase } from "@/lib/admin";
 import { htmlToText, textToHtml, type Page, type PageImage } from "@/lib/shared";
 import { useAutosave, useEdit } from "./EditContext";
 import { ImagesEditor } from "./ImagesEditor";
@@ -14,10 +14,8 @@ import { TranslationsButton } from "./TranslationsDialog";
 const PAGE_SIZE = 1000; // Supabase returns at most 1000 rows per request
 
 async function loadPage(by: { pageId?: string; slug?: string }) {
-  const query = supabase().from("pages").select("*").is("deleted_at", null);
-  const page = await check(
-    (by.pageId ? query.eq("id", by.pageId) : query.eq("slug", by.slug ?? "")).maybeSingle<Page>(),
-  );
+  const query = supabase().from("pages").select("*");
+  const page = await check((by.pageId ? query.eq("id", by.pageId) : query.eq("slug", by.slug ?? "")).maybeSingle<Page>());
   if (!page) return null;
   const images: PageImage[] = [];
   for (let from = 0; ; from += PAGE_SIZE) {
@@ -26,7 +24,6 @@ async function loadPage(by: { pageId?: string; slug?: string }) {
         .from("images")
         .select("*")
         .eq("page_id", page.id)
-        .is("deleted_at", null)
         .order("position")
         .order("created_at")
         .range(from, from + PAGE_SIZE - 1),
@@ -88,10 +85,9 @@ function PageForm({ page, images }: { page: Page; images: PageImage[] }) {
   );
 
   async function removePage() {
-    if (!confirm(`Obrisati stranicu „${title || "bez naslova"}”?\n\nMožete je vratiti s početne stranice (dolje, „Obrisane stranice”).`))
-      return;
+    if (!confirm(`Obrisati stranicu „${title || "bez naslova"}”?\n\nOvo se ne može poništiti.`)) return;
     try {
-      await check(supabase().from("pages").update({ deleted_at: new Date().toISOString() }).eq("id", id));
+      await deletePage(id);
       await revalidate();
       router.push("/hr");
     } catch (e) {
@@ -141,7 +137,9 @@ function GalleryForm({ page, images }: { page: Page; images: PageImage[] }) {
   const [parent, setParent] = useState<Pick<Page, "slug" | "title_hr"> | null>(null);
 
   useEffect(() => {
-    check(supabase().from("pages").select("slug, title_hr").eq("id", page.parent_id!).maybeSingle<Pick<Page, "slug" | "title_hr">>())
+    check(
+      supabase().from("pages").select("slug, title_hr").eq("id", page.parent_id!).maybeSingle<Pick<Page, "slug" | "title_hr">>(),
+    )
       .then(setParent)
       .catch(console.error);
   }, [page.parent_id]);
@@ -157,17 +155,21 @@ function GalleryForm({ page, images }: { page: Page; images: PageImage[] }) {
   useAutosave(
     description,
     async (v) => {
-      await check(supabase().from("pages").update({ content_hr: textToHtml(v) }).eq("id", id));
+      await check(
+        supabase()
+          .from("pages")
+          .update({ content_hr: textToHtml(v) })
+          .eq("id", id),
+      );
       markDirty({ table: "pages", id });
     },
     1500,
   );
 
   async function removeGallery() {
-    if (!confirm(`Obrisati galeriju „${title || "bez naslova"}” sa svim slikama?\n\nMožete je vratiti s početne stranice (dolje, „Obrisane stranice”).`))
-      return;
+    if (!confirm(`Obrisati galeriju „${title || "bez naslova"}” sa svim slikama?\n\nOvo se ne može poništiti.`)) return;
     try {
-      await check(supabase().from("pages").update({ deleted_at: new Date().toISOString() }).eq("id", id));
+      await deletePage(id);
       await revalidate();
       router.push(backHref);
     } catch (e) {

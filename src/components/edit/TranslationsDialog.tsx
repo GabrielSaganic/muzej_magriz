@@ -35,15 +35,7 @@ async function fetchTranslations(pageId: string, isGallery: boolean) {
   const [page, images] = await Promise.all([
     check(supabase().from("pages").select("*").eq("id", pageId).single<PageRow>()),
     isGallery
-      ? check(
-          supabase()
-            .from("images")
-            .select("*")
-            .eq("page_id", pageId)
-            .is("deleted_at", null)
-            .neq("description_hr", "")
-            .order("position"),
-        )
+      ? check(supabase().from("images").select("*").eq("page_id", pageId).neq("description_hr", "").order("position"))
       : Promise.resolve([]),
   ]);
   return { page, images: (images ?? []) as ImageRow[] };
@@ -73,7 +65,7 @@ function TranslationsDialog({ pageId, isGallery, onClose }: { pageId: string; is
   }, [pageId, isGallery]);
 
   const value = (table: string, row: Record<string, unknown>, field: string) =>
-    edits[`${table}:${row.id}`]?.[field] ?? ((row[field] as string | null) ?? "");
+    edits[`${table}:${row.id}`]?.[field] ?? (row[field] as string | null) ?? "";
   const edit = (table: string, id: string, field: string, v: string) =>
     setEdits((e) => ({ ...e, [`${table}:${id}`]: { ...e[`${table}:${id}`], [field]: v } }));
 
@@ -88,7 +80,12 @@ function TranslationsDialog({ pageId, isGallery, onClose }: { pageId: string; is
           Object.entries(changed).map(([f, v]) => [f, isGallery && f.startsWith("content_") ? textToHtml(v) : v]),
         );
         // a translation fixed by hand is locked, so DeepL leaves it alone from now on
-        await check(supabase().from(table).update({ ...fields, translation_locked: true }).eq("id", id));
+        await check(
+          supabase()
+            .from(table)
+            .update({ ...fields, translation_locked: true })
+            .eq("id", id),
+        );
       }
       await revalidate();
       onClose();
@@ -133,7 +130,13 @@ function TranslationsDialog({ pageId, isGallery, onClose }: { pageId: string; is
 
         <div className="lang-tabs" role="tablist">
           {LANGS.map((l) => (
-            <button key={l.code} role="tab" aria-selected={lang === l.code} className={lang === l.code ? "on" : ""} onClick={() => setLang(l.code)}>
+            <button
+              key={l.code}
+              role="tab"
+              aria-selected={lang === l.code}
+              className={lang === l.code ? "on" : ""}
+              onClick={() => setLang(l.code)}
+            >
               {l.label}
             </button>
           ))}
@@ -166,7 +169,9 @@ function TranslationsDialog({ pageId, isGallery, onClose }: { pageId: string; is
                   )}
                   <textarea
                     rows={4}
-                    value={edits[`pages:${page.id}`]?.[`content_${lang}`] ?? htmlToText((page[`content_${lang}`] as string) ?? "")}
+                    value={
+                      edits[`pages:${page.id}`]?.[`content_${lang}`] ?? htmlToText((page[`content_${lang}`] as string) ?? "")
+                    }
                     onChange={(e) => edit("pages", page.id, `content_${lang}`, e.target.value)}
                     placeholder="Opis galerije u prijevodu"
                     aria-label="Opis galerije u prijevodu"

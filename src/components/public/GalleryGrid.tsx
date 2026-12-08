@@ -36,7 +36,13 @@ export function GalleryGrid({ images, zoomHint }: { images: Item[]; zoomHint: st
       </div>
 
       {openIndex !== null && (
-        <Lightbox images={images} index={openIndex} onIndex={setOpenIndex} onClose={() => setOpenIndex(null)} zoomHint={zoomHint} />
+        <Lightbox
+          images={images}
+          index={openIndex}
+          onIndex={setOpenIndex}
+          onClose={() => setOpenIndex(null)}
+          zoomHint={zoomHint}
+        />
       )}
     </>
   );

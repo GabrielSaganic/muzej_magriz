@@ -11,7 +11,13 @@ let _client: SupabaseClient | null = null;
 export function supabase(): SupabaseClient {
   if (!_client) {
     _client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, storageKey: AUTH_STORAGE_KEY },
+      // The login lives only in this browser tab (sessionStorage): closing the tab signs out.
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        storageKey: AUTH_STORAGE_KEY,
+        storage: typeof window === "undefined" ? undefined : window.sessionStorage,
+      },
     });
   }
   return _client;
@@ -81,6 +87,45 @@ export async function moveItem<T extends { id: string; position: number }>(
   const changed = next.map((item, i) => ({ item, i })).filter(({ item, i }) => item.position !== i);
   await Promise.all(changed.map(({ item, i }) => check(supabase().from(table).update({ position: i }).eq("id", item.id))));
   return next.map((item, i) => ({ ...item, position: i }));
+}
+
+// ─── Deleting (permanent: rows and their files) ──────────────────────────────
+
+/** Delete picture files from storage. A failure only leaves an unused file behind. */
+export async function deleteImageFiles(images: { path: string; thumb_path: string }[]) {
+  const paths = images.flatMap((i) => [i.path, i.thumb_path]);
+  for (let i = 0; i < paths.length; i += 1000) {
+    const { error } = await supabase()
+      .storage.from(BUCKET)
+      .remove(paths.slice(i, i + 1000));
+    if (error) console.error(error);
+  }
+}
+
+/** Delete rows and fail loudly if nothing was deleted (RLS hides that as a silent no-op). */
+async function deleteRow(table: "pages" | "images", id: string) {
+  const rows = await check(supabase().from(table).delete().eq("id", id).select("id"));
+  if (!rows?.length) throw new Error(`Nothing deleted from ${table}`);
+}
+
+/** Permanently delete a page with its galleries and all their pictures. */
+export async function deletePage(id: string) {
+  const galleries = (await check(supabase().from("pages").select("id").eq("parent_id", id))) ?? [];
+  const pageIds = [id, ...galleries.map((g) => g.id as string)];
+  const images = (await check(supabase().from("images").select("path, thumb_path").in("page_id", pageIds))) ?? [];
+  await deleteRow("pages", id); // galleries and image rows follow (on delete cascade)
+  await deleteImageFiles(images);
+}
+
+/** Permanently delete only the database row of a picture (its files are removed separately). */
+export function deleteImageRow(id: string) {
+  return deleteRow("images", id);
+}
+
+/** Permanently delete a picture: row and files. */
+export async function deleteImage(image: { id: string; path: string; thumb_path: string }) {
+  await deleteRow("images", image.id);
+  await deleteImageFiles([image]);
 }
 
 // ─── Images ─────────────────────────────────────────────────────────────────

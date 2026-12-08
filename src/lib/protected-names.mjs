@@ -33,10 +33,7 @@ export const PROTECTED_NAMES = [
 /** "Martinšćica" → "Martinšćic", so the pattern also matches Martinšćice, Martinšćici, … */
 const stem = (name) => (name.length > 5 ? name.replace(/[aeiou]$/i, "") : name);
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const NAME_PATTERN = new RegExp(
-  `(?<![\\p{L}])(?:${PROTECTED_NAMES.map((n) => escapeRegExp(stem(n))).join("|")})\\p{L}*`,
-  "gu",
-);
+const NAME_PATTERN = new RegExp(`(?<![\\p{L}])(?:${PROTECTED_NAMES.map((n) => escapeRegExp(stem(n))).join("|")})\\p{L}*`, "gu");
 
 /** "Martinšćici" → "Martinšćica" (the longest matching stem wins). */
 function baseForm(word) {

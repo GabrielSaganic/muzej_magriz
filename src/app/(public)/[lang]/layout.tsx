@@ -6,7 +6,7 @@ import { LANGS, STRINGS, isLang, localized } from "@/lib/i18n";
 import { getPages } from "@/lib/data";
 import { LanguageSwitcher, NavLink, Sidebar } from "@/components/public/Navigation";
 import { EditProvider } from "@/components/edit/EditContext";
-import { EditBar } from "@/components/edit/EditBar";
+import { EditBar, LoginButton } from "@/components/edit/EditBar";
 import "../public.css";
 import "../edit.css";
 
@@ -55,17 +55,13 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
                   </li>
                 ))}
             </ul>
-            <Link href="/admin" className="admin-link">
-              🔑 Admin
-            </Link>
+            <LoginButton />
           </Sidebar>
           <div className="content">
             {children}
             <footer className="site-footer">
               <span className="footer-name">Magriž</span>
-              <span>
-                {t.heroTitle} · Martinšćica, Cres
-              </span>
+              <span>{t.heroTitle} · Martinšćica, Cres</span>
             </footer>
           </div>
           <LanguageSwitcher />

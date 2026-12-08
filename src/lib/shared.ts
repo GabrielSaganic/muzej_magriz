@@ -7,8 +7,6 @@ export const SUPABASE_PUBLISHABLE_KEY =
 export const BUCKET = "images";
 /** Where the browser keeps the editor's login. */
 export const AUTH_STORAGE_KEY = "magriz-auth";
-/** Set while the admin is in edit mode (for this browser tab). */
-export const EDITING_STORAGE_KEY = "magriz-editing";
 
 export function imageUrl(path: string): string {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
@@ -38,11 +36,9 @@ export type Page = {
   content_en: string | null;
   content_it: string | null;
   content_de: string | null;
-  published: boolean; // always true now; kept because the database's visitor rules use it
   position: number;
   /** null: a post on the home page; set: a gallery under that post (title + images only) */
   parent_id: string | null;
-  deleted_at: string | null;
   updated_at: string;
 };
 
@@ -61,10 +57,7 @@ export type PageImage = {
   description_it: string | null;
   description_de: string | null;
   position: number;
-  deleted_at: string | null;
 };
-
-
 
 /** Plain text (paragraphs separated by an empty line) → simple HTML, as stored in `content_*`. */
 export function textToHtml(text: string): string {

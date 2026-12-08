@@ -80,7 +80,7 @@ const toHtml = (text) =>
     .join("");
 
 async function findOrCreatePage(title, description, position) {
-  const { data: existing } = await sb.from("pages").select("*").eq("title_hr", title).is("deleted_at", null).maybeSingle();
+  const { data: existing } = await sb.from("pages").select("*").eq("title_hr", title).maybeSingle();
   if (existing) return existing;
   if (dryRun) return { id: "DRY-RUN", title_hr: title };
   for (let i = 1; i < 50; i++) {

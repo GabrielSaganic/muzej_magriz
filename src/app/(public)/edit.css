@@ -10,9 +10,6 @@
   align-items: center;
   gap: 12px;
   font-size: 1.05rem;
-}
-
-.edit-bar.editing {
   background: rgba(20, 20, 20, 0.95);
   padding: 8px 8px 8px 18px;
   border-radius: 50px;
@@ -428,22 +425,6 @@
   padding: 0 1.6rem 1.4rem;
 }
 
-.trash ul {
-  list-style: none;
-  padding: 0;
-  max-width: 700px;
-}
-
-.trash li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid #2a2a2a;
-  opacity: 0.85;
-}
-
 /* ── Dialogs ─────────────────────────────────── */
 .modal-backdrop {
   position: fixed;
@@ -509,7 +490,7 @@
     right: 12px;
   }
 
-  .edit-bar.editing .edit-status {
+  .edit-bar .edit-status {
     display: none;
   }
 

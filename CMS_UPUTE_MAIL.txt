@@ -1,133 +1,76 @@
 Poštovani,
 
-šaljem Vam upute za korištenje CMS-a (sustava za upravljanje sadržajem) na web stranici Muzeja Magriž.
+šaljem Vam upute za uređivanje web stranice Muzeja Magriž. Stranicu uređujete izravno
+na njoj samoj. Sve pišete samo na hrvatskom; engleski, talijanski i njemački prijevod
+napravi se sam.
 
 
 PRIJAVA
 -------
-1. Otvorite u pregledniku adresu: https://tvoja-stranica.hr/admin/
-2. Unesite email i lozinku koje ste dobili
-3. Kliknite "Prijava"
+1. Otvorite stranicu muzeja.
+2. U donjem kutu lijevog izbornika kliknite "🔑 Admin".
+3. Upišite email i lozinku koje ste dobili i kliknite "Prijavi se".
 
-Nakon prijave, na lijevoj strani vidjet ćete izbornik s tri opcije:
-- Dashboard (početna stranica s pregledom)
-- Slike
-- Videa
-
-
-KAKO DODATI NOVU SLIKU
------------------------
-1. Kliknite "Slike" u lijevom izborniku
-2. Iz padajućeg izbornika odaberite galeriju u koju želite dodati sliku (npr. "main" za glavnu galeriju)
-3. Kliknite gumb "+ Dodaj sliku"
-4. Kliknite na sivu zonu i odaberite sliku s računala
-5. Upišite redoslijed (broj koji određuje gdje se slika prikazuje — manji broj = slika je više gore)
-6. Upišite kratki opis i dugi opis — VAŽNO: kliknite na jezične tabove (HR, EN, IT, DE) i upišite opis na svakom jeziku
-7. Kliknite "Spremi"
+Odmah zatim uređujete stranicu na kojoj ste bili. Gore desno pojavi se traka s gumbima
+"Spremi" i "Odjava". Kad zatvorite karticu preglednika, odjavljeni ste; sljedeći put se
+ponovno prijavite.
 
 
-KAKO UREDITI POSTOJEĆU SLIKU
------------------------------
-1. Pronađite sliku u galeriji
-2. Kliknite "Uredi"
-3. Promijenite što trebate
-4. Kliknite "Spremi"
+POČETNA STRANICA: POPIS OBJAVA
+------------------------------
+- Objavu otvarate klikom na nju.
+- Nova objava: kliknite "Nova objava" na vrhu, upišite kako se zove i kliknite
+  "Napravi objavu". Nova objava se otvori i odmah je uređujete.
+- Redoslijed mijenjate gumbima "Gore" i "Dolje".
+- Objavu brišete gumbom "Obriši" ispod nje.
 
 
-KAKO OBRISATI SLIKU
---------------------
-1. Kliknite crvenu ikonu kante na slici
-2. Potvrdite brisanje
-Slika se briše i sa stranice i iz oblaka.
+OBJAVA
+------
+- Naslov: kliknite na naslov na vrhu i pišite.
+- Glavna slika: "Dodaj glavnu sliku" ili "Zamijeni glavnu sliku", pa odaberite sliku
+  s računala. Ta se slika vidi na početnoj stranici i na vrhu objave.
+- Tekst: kliknite u tekst i pišite. Gumbi iznad teksta:
+    Podebljano i Koso - prvo označite riječi mišem, onda kliknite gumb
+    Podnaslov         - pretvara red u manji naslov
+    Popis             - pretvara redove u popis s točkicama
+    Poništi           - vraća zadnju promjenu
+- "Obriši ovu objavu" je na samom dnu.
+
+"← Početna" gore lijevo vraća Vas na popis objava.
 
 
-KAKO DODATI LINK NA DRUGU GALERIJU (na slici)
-----------------------------------------------
-Ovo služi da kad netko klikne na sliku, može otići u drugu galeriju.
+GALERIJA (SLIKE UNUTAR OBJAVE)
+------------------------------
+Ispod teksta objave je dio "Galerije".
 
-1. Kliknite "Uredi" na slici ili kliknite "Linkovi"
-2. Skrolajte dolje do "Linkovi na galerije"
-3. Kliknite "+ Dodaj link"
-4. Upišite kod ciljne galerije (npr. "stare_slike")
-5. Upišite naziv linka na svakom jeziku
-6. Kliknite "Spremi link"
-
-
-KAKO DODATI VIDEO
------------------
-1. Kliknite "Videa" u izborniku
-2. Odaberite galeriju
-3. Kliknite "+ Dodaj video"
-4. Unesite link na video ili uploadajte video datoteku
-5. Po želji dodajte thumbnail (sličicu)
-6. Upišite opise na svim jezicima
-7. Kliknite "Spremi"
+- Nova galerija: kliknite "Dodaj galeriju", upišite naziv i kliknite
+  "Napravi galeriju". Galerija se otvori i u nju dodajete slike.
+- Slike dodajete velikim gumbom "Dodaj slike". Može više slika odjednom.
+  Dok se šalju, ne zatvarajte prozor.
+- Opis slike upisujete u polje ispod slike ("Dodaj opis...").
+- Redoslijed slika mijenjate strelicama ◀ i ▶.
+- Sliku brišete gumbom "Obriši" ispod nje. Ako ste pogriješili, odmah kliknite "Vrati";
+  to se može samo 10 sekundi.
+- "Obriši ovu galeriju" je na samom dnu.
 
 
-PISANJE DUGIH OPISA — OSNOVE HTML-a
-------------------------------------
-Dugi opisi podržavaju HTML. Ne trebate znati puno, evo najvažnijih stvari:
+SPREMANJE
+---------
+Sve što napišete sprema se samo, nekoliko sekundi nakon što prestanete pisati.
+Kad završite s promjenama, kliknite "Spremi" gore desno: tada se napravi prijevod na
+ostale jezike. Nakon toga i dalje možete uređivati.
 
-ODLOMAK (paragraf):
-  Tekst stavite između <p> i </p>
-  Primjer:
-    <p>Ovo je prvi odlomak.</p>
-    <p>Ovo je drugi odlomak.</p>
-
-PODEBLJANI TEKST (bold):
-  Stavite tekst između <b> i </b>
-  Primjer:
-    <p>Ovo je <b>podebljani tekst</b> u rečenici.</p>
-
-UKOŠENI TEKST (italic):
-  Stavite tekst između <i> i </i>
-  Primjer:
-    <p>Ovo je <i>ukošeni tekst</i> u rečenici.</p>
-
-NASLOV:
-  Stavite tekst između <h3> i </h3>
-  Primjer:
-    <h3>Naslov sekcije</h3>
-
-NOVI RED (bez novog odlomka):
-  Napišite <br> gdje želite prijeći u novi red
-  Primjer:
-    <p>Prva linija<br>Druga linija<br>Treća linija</p>
-
-LISTA S TOČKICAMA:
-  Primjer:
-    <ul>
-      <li>Prva stavka</li>
-      <li>Druga stavka</li>
-    </ul>
-
-LINK (klikabilni tekst):
-  Primjer:
-    <p>Posjetite <a href="https://www.cres.hr">službenu stranicu</a> za više.</p>
+Ako gore desno piše "Nije spremljeno", provjerite internet; spremanje se samo ponovi.
 
 
-PRIMJER KOMPLETNOG DUGOG OPISA
--------------------------------
-Evo kako bi mogao izgledati jedan dugi opis:
-
-    <h3>Martinšćica nekad i sad</h3>
-    <p>Ova fotografija prikazuje <b>luku u Martinšćici</b> snimljenu <i>1965. godine</i>.</p>
-    <p>Na slici se vide:</p>
-    <ul>
-      <li>Stare kamene kuće uz obalu</li>
-      <li>Ribarski brodovi u luci</li>
-      <li>Crkva sv. Jeronima u pozadini</li>
-    </ul>
-    <p>Fotografiju je ustupio <b>Ivan Horvat</b> iz obiteljskog arhiva.</p>
-
-
-VAŽNE NAPOMENE
---------------
-- Uvijek kliknite "Spremi" nakon promjena
-- Opise upišite na SVA 4 JEZIKA (HR, EN, IT, DE) — ne zaboravite kliknuti na svaki jezični tab
-- Redoslijed: manji broj = slika se prikazuje prije (1 je prva, 2 je druga...)
-- Ako nešto pogriješite, uvijek možete kliknuti "Uredi" i popraviti
-- Za odjavu kliknite "Odjava" na dnu lijevog izbornika
+VAŽNO
+-----
+- Obrisana objava, galerija ili slika ne može se vratiti (osim slike, 10 sekundi,
+  gumbom "Vrati"). Stranica prije brisanja uvijek pita jeste li sigurni.
+- Ako je nešto krivo prevedeno, u objavi ili galeriji kliknite "Prijevodi" gore desno,
+  odaberite jezik, ispravite tekst i kliknite "Spremi prijevode".
+- Za odjavu kliknite "Odjava" gore desno ili samo zatvorite karticu preglednika.
 
 Ako imate bilo kakvih pitanja, slobodno se javite.
 
